@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>NINEBOT SERVICE STATION</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263b53;--text:#edf5ff;--muted:#8fa5bd;--blue:#258cff;--cyan:#24d4ef;--green:#21d49a;--red:#ff5368;--orange:#ffad45}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#132b46,#07111f 50%,#050b14);color:var(--text);font-family:Cairo,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#07111fee;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.logo{font-size:18px;font-weight:900}.logo span{color:var(--cyan)}
+.status{font-size:12px;color:var(--green)}
+.container{width:min(1200px,94%);margin:25px auto}
+.hero{padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#102b48,#101b2c);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.hero h1{margin:0 0 7px;font-size:25px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:800;color:white;background:var(--blue)}
+.btn:hover{filter:brightness(1.15)}
+.secondary{background:#20364e;border:1px solid #38536e}
+.danger{background:#a92c43}.green{background:#087e62}
+.panel{background:linear-gradient(145deg,var(--panel),#0c1828);border:1px solid var(--line);border-radius:15px;padding:19px}
+.panel h3{margin:0 0 15px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:17px}
+.metric{font-size:27px;font-weight:900;color:var(--cyan)}
+.muted{color:var(--muted);font-size:12px}
+.section{margin-top:22px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.section-title h2{font-size:18px;margin:0}
+.devices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.device{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;cursor:pointer;transition:.2s}
+.device:hover,.device.active{border-color:var(--cyan);transform:translateY(-2px)}
+.device-icon{font-size:28px}
+.device h3{margin:8px 0 2px}
+.tag{display:inline-block;font-size:10px;padding:4px 9px;border-radius:20px;background:#183c54;color:var(--cyan);margin-top:8px}
+.tag.red{background:#4a202b;color:#ff8291}
+.tag.green{background:#123c34;color:#55e7b5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{background:#12243a;color:#a9bed4;border:1px solid var(--line);padding:9px 14px;border-radius:8px}
+.tab.active{background:#174a79;color:white;border-color:var(--blue)}
+.view{display:none}.view.active{display:block}
+.field{margin-bottom:12px}
+label{display:block;font-size:12px;color:#a9bed4;margin-bottom:5px}
+input,select,textarea{width:100%;background:#081525;border:1px solid #2b425b;color:white;padding:10px;border-radius:8px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:75px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:11px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.error{border:1px solid #49313c;background:#211923;padding:14px;border-radius:10px;margin-bottom:10px}
+.error strong{color:#ff7588}
+.progress{height:8px;background:#26384d;border-radius:10px;overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s}
+.scanbox{text-align:center;padding:28px}
+.scan-icon{font-size:48px}
+.scan-result{margin-top:15px;text-align:right}
+.hidden{display:none!important}
+.admin-lock{max-width:400px;margin:30px auto;text-align:center}
+footer{text-align:center;color:#627b94;font-size:11px;padding:30px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:800px){.grid,.devices{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid,.devices,.form-grid{grid-template-columns:1fr}header{padding:0 3%}.hero h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NINEBOT <span>SERVICE STATION</span></div>
+ <div class="status">● النظام جاهز</div>
+</header>
+
+<main class="container">
+<section class="hero">
+ <div>
+  <h1>مركز تشخيص وصيانة السكوترات</h1>
+  <p>إدارة الأجهزة، فحص الأعطال، ملفات البطارية وتقارير الصيانة.</p>
+ </div>
+ <button class="btn" onclick="showTab('diagnostic')">بدء الفحص</button>
+</section>
+
+<section class="grid">
+ <div class="panel"><div class="muted">الأجهزة المسجلة</div><div class="metric" id="deviceCount">0</div><div class="muted">ملفات السكوترات</div></div>
+ <div class="panel"><div class="muted">الأعطال المسجلة</div><div class="metric" id="faultCount">0</div><div class="muted">جميع الأجهزة</div></div>
+ <div class="panel"><div class="muted">آخر عملية فحص</div><div class="metric" id="lastScan">—</div><div class="muted">آخر تقرير</div></div>
+</section>
+
+<section class="section">
+ <div class="section-title"><h2>الأجهزة المتاحة</h2><button class="btn secondary" onclick="showTab('devices')">إدارة الأجهزة</button></div>
+ <div class="devices" id="deviceList"></div>
+</section>
+
+<div class="tabs">
+ <button class="tab active" onclick="showTab('dashboard',this)">الرئيسية</button>
+ <button class="tab" onclick="showTab('devices',this)">الأجهزة</button>
+ <button class="tab" onclick="showTab('diagnostic',this)">التشخيص</button>
+ <button class="tab" onclick="showTab('live',this)">البيانات</button>
+ <button class="tab" onclick="showTab('reports',this)">التقارير</button>
+ <button class="tab" onclick="showTab('admin',this)">الإدارة الخاصة</button>
+</div>
+
+<section id="dashboard" class="view active">
+ <div class="panel">
+  <h3>ملخص مركز الصيانة</h3>
+  <p class="muted">اختر جهازاً من قائمة الأجهزة لعرض ملفه وإجراء الفحص.</p>
+  <div id="selectedInfo" class="muted">لم يتم اختيار أي جهاز.</div>
+ </div>
+</section>
+
+<section id="devices" class="view">
+ <div class="panel">
+  <h3>إضافة جهاز جديد</h3>
+  <div class="form-grid">
+   <div class="field"><label>اسم الجهاز في البلوتوث</label><input id="devName" placeholder="Ninebot Max G2"></div>
+   <div class="field"><label>موديل السكوتر</label><input id="devModel" placeholder="MAX G2"></div>
+   <div class="field"><label>الرقم التسلسلي</label><input id="devSerial" placeholder="الرقم التسلسلي"></div>
+   <div class="field"><label>ملاحظات</label><input id="devNotes" placeholder="ملاحظات الجهاز"></div>
+  </div>
+  <button class="btn" onclick="addDevice()">إضافة الجهاز</button>
+ </div>
+ <div class="panel section">
+  <h3>قائمة الأجهزة المسجلة</h3>
+  <div id="deviceTable"></div>
+ </div>
+</section>
+
+<section id="diagnostic" class="view">
+ <div class="panel scanbox">
+  <div class="scan-icon">⌁</div>
+  <h3>نظام فحص الأعطال</h3>
+  <p class="muted" id="scanDevice">اختر جهازاً أولاً لبدء الفحص.</p>
+  <button class="btn" onclick="runScan()">بدء الفحص الآن</button>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div id="scanResults" class="scan-result"></div>
+ </div>
+</section>
+
+<section id="live" class="view">
+ <div class="panel">
+  <h3>بيانات الجهاز</h3>
+  <p class="muted">القيم التالية بيانات ملف الجهاز داخل التطبيق وليست قراءة مباشرة من وحدة التحكم أو البلوتوث.</p>
+  <div class="grid">
+   <div><div class="muted">البطارية المسجلة</div><div class="metric" id="liveBattery">—</div></div>
+   <div><div class="muted">درجة الحرارة المسجلة</div><div class="metric" id="liveTemp">—</div></div>
+   <div><div class="muted">عدد الأعطال</div><div class="metric" id="liveFaults">—</div></div>
+  </div>
+  <div class="section">
+   <label>مستوى البطارية في الملف (%)</label>
+   <div class="progress"><span id="batteryBar"></span></div>
+  </div>
+ </div>
+</section>
+
+<section id="reports" class="view">
+ <div class="panel">
+  <h3>تقارير الفحص</h3>
+  <div id="reportList" class="muted">لا توجد تقارير حالياً.</div>
+  <button class="btn secondary" onclick="exportReport()">تصدير التقارير</button>
+ </div>
+</section>
+
+<section id="admin" class="view">
+ <div class="panel admin-lock" id="adminLogin">
+  <h3>منطقة الإدارة الخاصة</h3>
+  <p class="muted">أدخل رمز الإدارة للمتابعة.</p>
+  <div class="field"><label>رمز الدخول</label><input type="password" id="adminPin" placeholder="رمز الإدارة"></div>
+  <button class="btn" onclick="loginAdmin()">دخول</button>
+  <p id="loginMessage" class="muted"></p>
+ </div>
+
+ <div id="adminContent" class="hidden">
+  <div class="panel">
+   <h3>إضافة عطل إلى جهاز</h3>
+   <div class="form-grid">
+    <div class="field"><label>الجهاز</label><select id="faultDevice"></select></div>
+    <div class="field"><label>وحدة العطل</label>
+     <select id="faultUnit">
+      <option>وحدة التحكم ECU</option><option>البطارية BMS</option><option>المحرك</option><option>حساسات Hall</option><option>مقبض التسارع</option><option>حساس الفرامل</option><option>الشاشة والاتصال</option><option>حساس الحرارة</option>
+     </select>
+    </div>
+    <div class="field"><label>رمز الخطأ</label><input id="faultCode" placeholder="مثال: E-014"></div>
+    <div class="field"><label>مستوى الخطورة</label>
+     <select id="faultSeverity"><option value="منخفض">منخفض</option><option value="متوسط">متوسط</option><option value="مرتفع">مرتفع</option><option value="حرج">حرج</option></select>
+    </div>
+    <div class="field"><label>وصف العطل</label><input id="faultTitle" placeholder="وصف المشكلة"></div>
+    <div class="field"><label>الأعراض</label><input id="faultSymptoms" placeholder="الأعراض الظاهرة"></div>
+   </div>
+   <div class="field"><label>اقتراح الإصلاح</label><textarea id="faultFix" placeholder="خطوات الفحص والإصلاح المقترحة"></textarea></div>
+   <button class="btn" onclick="addFault()">حفظ العطل</button>
+  </div>
+
+  <div class="panel section">
+   <h3>إدارة الأعطال المسجلة</h3>
+   <div id="adminFaultList"></div>
+  </div>
+
+  <div class="panel section">
+   <h3>إعدادات الإدارة</h3>
+   <button class="btn secondary" onclick="changePin()">تغيير رمز الإدارة</button>
+   <button class="btn danger" onclick="logoutAdmin()">تسجيل الخروج</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+NINEBOT SERVICE STATION · نظام إدارة وفحص السكوترات<br>
+بيانات الأجهزة والأعطال تحفظ محلياً في هذا المتصفح.
+</footer>
+
+<script>
+const KEY='NINEBOT_SERVICE_AR_V1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ devices:[],faults:[],reports:[],pin:'4826'
+};
+let selected=null;
+let admin=false;
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+}
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showTab(id,button){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else{
+  document.querySelectorAll('.tab').forEach(t=>{
+   if(t.getAttribute('onclick')?.includes("'"+id+"'"))t.classList.add('active');
+  });
+ }
+ render();
+}
+function addDevice(){
+ let name=devName.value.trim(),model=devModel.value.trim();
+ if(!name||!model){alert('يرجى إدخال اسم الجهاز والموديل.');return;}
+ let d={id:Date.now(),name,model,serial:devSerial.value.trim(),notes:devNotes.value.trim(),battery:100,temp:25};
+ data.devices.push(d);
+ selected=d.id;
+ devName.value=devModel.value=devSerial.value=devNotes.value='';
+ save();alert('تمت إضافة الجهاز بنجاح.');
+}
+function selectDevice(id){
+ selected=id;
+ render();
+ showTab('dashboard');
+}
+function deleteDevice(id){
+ if(!confirm('هل تريد حذف هذا الجهاز وجميع أعطاله؟'))return;
+ data.devices=data.devices.filter(d=>d.id!==id);
+ data.faults=data.faults.filter(f=>f.device!==id);
+ if(selected===id)selected=null;
+ save();
+}
+function addFault(){
+ let id=Number(faultDevice.value);
+ if(!id){alert('أضف جهازاً أولاً.');return;}
+ let code=faultCode.value.trim(),title=faultTitle.value.trim();
+ if(!code||!title){alert('أدخل رمز الخطأ ووصف العطل.');return;}
+ data.faults.push({
+  id:Date.now(),device:id,unit:faultUnit.value,code,
+  severity:faultSeverity.value,title,
+  symptoms:faultSymptoms.value.trim(),fix:faultFix.value.trim()
+ });
+ faultCode.value=faultTitle.value=faultSymptoms.value=faultFix.value='';
+ save();alert('تم حفظ العطل بنجاح.');
+}
+function deleteFault(id){
+ if(!confirm('حذف هذا العطل؟'))return;
+ data.faults=data.faults.filter(f=>f.id!==id);
+ save();
+}
+function loginAdmin(){
+ if(adminPin.value===data.pin){
+  admin=true;
+  adminLogin.classList.add('hidden');
+  adminContent.classList.remove('hidden');
+  render();
+ }else loginMessage.textContent='رمز الدخول غير صحيح.';
+}
+function logoutAdmin(){
+ admin=false;
+ adminContent.classList.add('hidden');
+ adminLogin.classList.remove('hidden');
+ adminPin.value='';
+}
+function changePin(){
+ let p=prompt('أدخل رمز الإدارة الجديد (4 أرقام أو أكثر):');
+ if(p===null)return;
+ if(p.length<4){alert('الرمز قصير جداً.');return;}
+ data.pin=p;save();alert('تم تغيير الرمز.');
+}
+function runScan(){
+ if(!selected){alert('اختر جهازاً أولاً من قائمة الأجهزة.');return;}
+ let d=data.devices.find(x=>x.id===selected);
+ if(!d)return;
+ scanDevice.textContent='جاري فحص ملف: '+d.name;
+ scanResults.innerHTML='<p class="muted">جاري تحليل بيانات الملف...</p>';
+ progressBar.style.width='0%';
+ let p=0;
+ let timer=setInterval(()=>{
+  p+=10;progressBar.style.width=p+'%';
+  if(p>=100){
+   clearInterval(timer);
+   let faults=data.faults.filter(f=>f.device===selected);
+   let now=new Date().toLocaleString('ar');
+   data.reports.unshift({id:Date.now(),device:d.name,date:now,count:faults.length});
+   data.reports=data.reports.slice(0,100);
+   save();
+   let html=`<h3>اكتمل الفحص</h3><p>الجهاز: ${esc(d.name)}</p><p>الأعطال المسجلة: ${faults.length}</p>`;
+   if(!faults.length)html+='<div class="tag green">لا توجد أعطال مسجلة في الملف</div>';
+   faults.forEach(f=>{
+    html+=`<div class="error"><strong>${esc(f.code)} · ${esc(f.title)}</strong><p class="muted">الوحدة: ${esc(f.unit)} | الخطورة: ${esc(f.severity)}</p><p>${esc(f.symptoms)}</p><p class="muted">اقتراح الإصلاح: ${esc(f.fix)}</p></div>`;
+   });
+   scanResults.innerHTML=html;
+   lastScan.textContent='تم';
+  }
+ },100);
+}
+function exportReport(){
+ let content='تقارير NINEBOT SERVICE STATION\n\n';
+ data.reports.forEach(r=>content+=`${r.device} | ${r.date} | عدد الأعطال: ${r.count}\n`);
+ content+='\nتفاصيل الأعطال:\n';
+ data.faults.forEach(f=>{
+  let d=data.devices.find(x=>x.id===f.device);
+  content+=`${d?.name||'جهاز محذوف'} | ${f.code} | ${f.title} | ${f.severity}\n`;
+  content+=`الوحدة: ${f.unit}\nالأعراض: ${f.symptoms}\nالإصلاح: ${f.fix}\n\n`;
+ });
+ let blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='Ninebot-Reports.txt';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+function render(){
+ deviceCount.textContent=data.devices.length;
+ faultCount.textContent=data.faults.length;
+ lastScan.textContent=data.reports.length?'تم':'—';
+
+ deviceList.innerHTML=data.devices.length?data.devices.map(d=>`
+ <div class="device ${selected===d.id?'active':''}" onclick="selectDevice(${d.id})">
+  <div class="device-icon">🛴</div>
+  <h3>${esc(d.name)}</h3>
+  <div class="muted">${esc(d.model)}</div>
+  <span class="tag">ملف مسجل</span>
+ </div>`).join(''):'<div class="panel empty">لا توجد أجهزة مسجلة. أضف جهازاً للبدء.</div>';
+
+ deviceTable.innerHTML=data.devices.length?`<table><thead><tr><th>اسم الجهاز</th><th>الموديل</th><th>الرقم التسلسلي</th><th>الإجراء</th></tr></thead><tbody>${data.devices.map(d=>`
+ <tr><td>${esc(d.name)}</td><td>${esc(d.model)}</td><td>${esc(d.serial||'—')}</td><td><div class="actions"><button class="btn secondary" onclick="selectDevice(${d.id})">اختيار</button><button class="btn danger" onclick="deleteDevice(${d.id})">حذف</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد أجهزة.</div>';
+
+ faultDevice.innerHTML=data.devices.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
+ adminFaultList.innerHTML=data.faults.length?data.faults.map(f=>`
+ <div class="error">
+  <strong>${esc(f.code)} — ${esc(f.title)}</strong>
+  <p class="muted">${esc(f.unit)} | الخطورة: ${esc(f.severity)}</p>
+  <p>${esc(f.symptoms)}</p>
+  <p class="muted">الإصلاح: ${esc(f.fix)}</p>
+  <button class="btn danger" onclick="deleteFault(${f.id})">حذف العطل</button>
+ </div>`).join(''):'<div class="empty">لا توجد أعطال مسجلة.</div>';
+
+ let d=data.devices.find(x=>x.id===selected);
+ selectedInfo.innerHTML=d?`<h3>${esc(d.name)}</h3><p>الموديل: ${esc(d.model)}</p><p>الرقم التسلسلي: ${esc(d.serial||'غير محدد')}</p><p>ملاحظات: ${esc(d.notes||'لا توجد')}</p><span class="tag green">تم اختيار الجهاز</span>`:'لم يتم اختيار أي جهاز.';
+ scanDevice.textContent=d?'الجهاز المحدد: '+d.name:'اختر جهازاً أولاً لبدء الفحص.';
+ let fs=d?data.faults.filter(f=>f.device===d.id):[];
+ liveBattery.textContent=d?d.battery+'%':'—';
+ liveTemp.textContent=d?d.temp+'°C':'—';
+ liveFaults.textContent=d?fs.length:'—';
+ batteryBar.style.width=d?d.battery+'%':'0%';
+
+ reportList.innerHTML=data.reports.length?data.reports.map(r=>`
+ <div class="error"><strong>${esc(r.device)}</strong><p class="muted">${esc(r.date)}</p><p>عدد الأعطال: ${r.count}</p></div>`).join(''):'لا توجد تقارير حالياً.';
+}
+render();
+</script>
+</body>
+</html>
